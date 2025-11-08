@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Students Table —abdelaziz okasha (ID: 22100591)</title>
+<style>
+  body{
+    font-family: Arial, sans-serif;
+    margin: 30px;
+    background-color: #5981d3;
+    color: #1e293b;
+  }
+
+  h2{
+    color: #1d4ed8;
+    text-align: center;
+  }
+
+  table{
+    border-collapse: collapse;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  th{
+    background-color: #e0e7ff;
+    color: #1e3a8a;
+    padding: 10px;
+    text-align: left;
+  }
+
+  td{
+    border-bottom: 1px solid #cbd5e1;
+    padding: 10px;
+  }
+
+  tr:hover{
+    background-color: #f1f5f9;
+  }
+
+  button{
+    margin: 8px 5px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    box-shadow: 0 2px 4px rgba;
+  }
+
+  #show { background-color: #2563eb; }
+  #add { background-color: #16a34a; }
+  #del { background-color: #dc2626; }
+
+  button:hover{
+    opacity: 0.85;
+    transform: scale(1.02);
+    transition: 0.2s;
+  }
+
+  #output{
+    margin-top: 20px;
+    background: #b64343;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+</style>
+</head>
+<body>
+
+<h2>Students </h2>
+<!--table to show student-->
+<table id="students">
+  <thead>
+    <tr>
+      <th>Select</th>
+      <th>Name</th>
+      <th>ID</th>
+      <th>Level</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<!--button controller-->
+<div style="text-align:center;">
+  <button id="show">Show Transcript</button>
+  <button id="add">Add Student</button>
+  <button id="del">Delete Selected</button>
+</div>
+<!--place ti show grads-->
+<div id="output"></div>
+
+<script>
+//array to insert data from student//
+const students = [
+  {name:"abdelaziz",id:"22100591",level:4,
+    grades:["Math:90","Physics:85","Programming:95","Algorithms:88","Networks:92"]},
+  {name:"ahmed",id:"22100591",level:4,
+    grades:["Math:88","Physics:80","Programming:89","Algorithms:77","Networks:83"]},
+  {name:"Ali",id:"22100245",level:3,
+    grades:["Math:94","Physics:91","Programming:96","Algorithms:89","Networks:90"]},
+  {name:"Nora youssef",id:"22100243",level:4,
+    grades:["Math:78","Physics:82","Programming:80","Algorithms:74","Networks:79"]},
+  {name:"hassan",id:"22101138",level:4,
+    grades:["Math:85","Physics:88","Programming:90","Algorithms:86","Networks:84"]},
+];
+
+//function to show table//
+const tbody = document.querySelector("tbody");
+function render(){
+  tbody.innerHTML="";
+  students.forEach((s,i)=>{
+    tbody.innerHTML += 
+  '<tr>' +
+    '<td><input type="radio" name="sel" value="' + i + '"></td>' +
+    '<td>' + s.name + '</td>' +
+    '<td>' + s.id + '</td>' +
+    '<td>' + s.level + '</td>' +
+  '</tr>';
+
+  });
+}
+render();//show table when open page//
+
+
+//button to show grades//
+document.getElementById("show").onclick = function(){
+  const r = document.querySelector("input[name=sel]:checked"); 
+  if (!r) return alert("Select student!");
+  const s = students[r.value];//shoe data of student selected//
+  document.getElementById("output").innerHTML =
+    "Grades:<br>" + 
+    s.grades.join("<br>");
+};
+
+
+//add new student//
+document.getElementById("add").onclick = function() {
+  const name = prompt("Enter Student Name:");
+  const id = prompt("Enter Student ID:");
+  const level = prompt("Enter Level (1–5):");
+  
+  if (!name || !id) {
+    alert("Please enter name and ID");
+    return;//back if data not found//
+  }
+
+  //create object from subject//
+  const subjects = ["Math", "Physics", "Programming", "Algorithms", "Networks"];
+  const newGrades = [];
+
+  for (let sub of subjects) {
+    let g = prompt("Enter grade for " + sub + ":");
+    if (g === null || g === "") g = "not added";
+    newGrades.push(sub + ":" + g);
+  }
+
+  //add student from array//
+  students.push({ name: name, id: id, level: level, grades: newGrades });
+  render();//re write table again//
+  alert("Student " + name + " added successfully with grades!");
+};
+
+
+//button to delete student//
+document.getElementById("del").onclick = function(){
+  const r = document.querySelector("input[name=sel]:checked"); 
+  if(!r) return alert("Select student to delete!");
+  const idx = r.value;
+  const confirmDel = confirm("Delete " + students[idx].name + "?"); 
+  if(confirmDel){
+    students.splice(idx,1);
+    render();
+    document.getElementById("output").innerHTML = "";
+  }
+};
+
+</script>
+</body>
+</html>
